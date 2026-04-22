@@ -53,6 +53,10 @@ const faqs = [
     a: "Ship to our Houston warehouse using your LLC name on the label so we can match it to your account. Receiving address is the same as the shipping address.",
   },
   {
+    q: "Receiving & dock details",
+    a: "Our facility is a commercial warehouse with access for 53-foot trailers.\n\nReceiving Hours: Monday–Friday, 9:00 AM to 5:00 PM.\n\nDelivery Appointment: No appointment required — carriers can deliver during receiving hours.\n\nLoading Dock: Yes, we have a loading dock.\n\nForklift / Pallet Jack: Yes — both forklift and pallet jacks are available.\n\nLiftgate Required: No — a liftgate is not required.",
+  },
+  {
     q: "What integrations do you support?",
     a: "Through Packiyo WMS we integrate with Amazon (FBA & FBM), Shopify, Walmart, eBay, and Etsy for order syncing, inventory tracking, and shipping automation.",
   },

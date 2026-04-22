@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Maximize2, Minimize2 } from "lucide-react";
+import { findAnswer } from "@/data/faq";
 
 export function Chatbot() {
   const [open, setOpen] = useState(false);
@@ -9,7 +10,7 @@ export function Chatbot() {
   ]);
   const [input, setInput] = useState("");
   const listRef = useRef<HTMLDivElement | null>(null);
-
+  
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, open]);
@@ -20,46 +21,9 @@ export function Chatbot() {
     setMessages((m) => [...m, { from: "user", text: t }]);
     setInput("");
 
-    // Simple keyword-driven canned replies — easy to replace with a backend/LLM later
+    // Use the centralized FAQ answers with keyword-array matching
     setTimeout(() => {
-      const s = t.toLowerCase();
-
-      const answers: Record<string, string> = {
-        fbm: "FBM is typically integrated through your storefront and Packiyo/Order Desk. We can provision Order Desk credentials, connect stores, and handle same-day shipping when labels/orders arrive.",
-        fba: "FBA prep: we receive inventory, perform requested prep (labeling, polybag, bundling), provide box counts/dimensions/weights, and you upload shipping labels. Standard turnaround: 24 hours.",
-        packiyo: "Packiyo onboarding: collect client name, email, platform, and store details. Shopify needs access tokens; non-Shopify platforms often use Order Desk invites. We can create accounts and share login info.",
-        shopify: "Shopify flow: request First/Last Name, Email, Location, Store URL, and Access Token. Share the Packiyo Shopify guide and email Packiyo to provision the account.",
-        etsy: "Etsy does not integrate with Packiyo. Use our sample bulk upload Excel file and follow the upload walkthrough video. We can help upload orders if needed.",
-        spd: "SPD = Small Parcel Delivery (UPS parcels) to Amazon. Use SPD for parcel-level shipments.",
-        ltl: "LTL = Less Than Truckload for palletized shipments to Amazon. Use LTL for pallet deliveries.",
-        pallet: "Rule of thumb: if received on a pallet we generally ship out on a pallet unless instructed otherwise.",
-        reuse: "We reuse boxes where safe to reduce costs — our protocol minimizes new boxes to save shipping cost for all clients.",
-        labels: "We do not remove previous labels; we apply new labels on top of existing ones.",
-        fnsku: "Box dimensions are not required to generate FNSKU labels.",
-        discount: "We maintain standard rates for all clients and do not offer discounts.",
-        ac: "We do not have refrigerated or temperature-controlled storage. We cannot accept perishable items that require AC.",
-        boxes: "Common box sizes: 6x4x4 up to 12x9x4 (Kraft shipping boxes). See FAQ for box cost guidelines.",
-        "box cost": "Box cost guideline: any side <10 in = $1; 10–20 in = $2; 20–25 in = $3.",
-        weekend: "We are closed on weekends. Weekend deliveries are processed on Monday; we cannot assume responsibility for items delivered and removed/stolen over the weekend.",
-        pack: "Pack charges: we start charging $0.10/SKU starting at the 4th SKU when assembling packs with different SKUs. Packs of 3 different SKUs have no extra charge.",
-        "packing slip": "We usually include a paper packing slip/invoice when present. If you need specific packing slip handling, include that in prep instructions.",
-        "white label": "White label application: $0.30/unit. FNSKU labeling: $0.10/unit.",
-        pickup: "FedEx pickup ~10:00 AM daily; UPS pickup ~5:00 PM CST daily. USPS scan timing may be delayed.",
-        bundling: "Same-SKU polybag bundling: $0.60 per bundle plus FNSKU labeling ($0.50) when required.",
-        storage: "FBA storage: first 3 days free. If FNSKU labels or instructions are not provided within that window items may be moved to billable storage.",
-        handling: "Box handling includes receiving, sorting, counting units, basic inspection, measuring box dimensions and weight, and SPD when labels are provided.",
-      };
-
-      let found = "";
-      for (const k of Object.keys(answers)) {
-        if (s.includes(k)) {
-          found = answers[k];
-          break;
-        }
-      }
-
-      const reply = found || "Thanks — we'll get back to you with details. Meanwhile you can browse the FAQ or the FBA/FBM page for SOPs, or contact us for a walkthrough.";
-
+      const reply = findAnswer(t);
       setMessages((m) => [...m, { from: "bot", text: reply }]);
     }, 400);
   }
