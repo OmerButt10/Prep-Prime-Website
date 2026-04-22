@@ -9,8 +9,44 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as StorageCalculatorRouteImport } from './routes/storage-calculator'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as FbmRouteImport } from './routes/fbm'
+import { Route as FbaProcessRouteImport } from './routes/fba-process'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexRouteImport } from './routes/index'
 
+const StorageCalculatorRoute = StorageCalculatorRouteImport.update({
+  id: '/storage-calculator',
+  path: '/storage-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FbmRoute = FbmRouteImport.update({
+  id: '/fbm',
+  path: '/fbm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FbaProcessRoute = FbaProcessRouteImport.update({
+  id: '/fba-process',
+  path: '/fba-process',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +55,116 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/fba-process': typeof FbaProcessRoute
+  '/fbm': typeof FbmRoute
+  '/services': typeof ServicesRoute
+  '/storage-calculator': typeof StorageCalculatorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/fba-process': typeof FbaProcessRoute
+  '/fbm': typeof FbmRoute
+  '/services': typeof ServicesRoute
+  '/storage-calculator': typeof StorageCalculatorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/fba-process': typeof FbaProcessRoute
+  '/fbm': typeof FbmRoute
+  '/services': typeof ServicesRoute
+  '/storage-calculator': typeof StorageCalculatorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/faq'
+    | '/fba-process'
+    | '/fbm'
+    | '/services'
+    | '/storage-calculator'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contact'
+    | '/faq'
+    | '/fba-process'
+    | '/fbm'
+    | '/services'
+    | '/storage-calculator'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/faq'
+    | '/fba-process'
+    | '/fbm'
+    | '/services'
+    | '/storage-calculator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
+  FbaProcessRoute: typeof FbaProcessRoute
+  FbmRoute: typeof FbmRoute
+  ServicesRoute: typeof ServicesRoute
+  StorageCalculatorRoute: typeof StorageCalculatorRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/storage-calculator': {
+      id: '/storage-calculator'
+      path: '/storage-calculator'
+      fullPath: '/storage-calculator'
+      preLoaderRoute: typeof StorageCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fbm': {
+      id: '/fbm'
+      path: '/fbm'
+      fullPath: '/fbm'
+      preLoaderRoute: typeof FbmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fba-process': {
+      id: '/fba-process'
+      path: '/fba-process'
+      fullPath: '/fba-process'
+      preLoaderRoute: typeof FbaProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +177,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
+  FbaProcessRoute: FbaProcessRoute,
+  FbmRoute: FbmRoute,
+  ServicesRoute: ServicesRoute,
+  StorageCalculatorRoute: StorageCalculatorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
