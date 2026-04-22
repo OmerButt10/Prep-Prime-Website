@@ -11,8 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as StorageCalculatorRouteImport } from './routes/storage-calculator'
 import { Route as ServicesRouteImport } from './routes/services'
-import { Route as FbmRouteImport } from './routes/fbm'
-import { Route as FbaProcessRouteImport } from './routes/fba-process'
+import { Route as HowWeWorkRouteImport } from './routes/how-we-work'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexRouteImport } from './routes/index'
@@ -27,14 +26,9 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FbmRoute = FbmRouteImport.update({
-  id: '/fbm',
-  path: '/fbm',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FbaProcessRoute = FbaProcessRouteImport.update({
-  id: '/fba-process',
-  path: '/fba-process',
+const HowWeWorkRoute = HowWeWorkRouteImport.update({
+  id: '/how-we-work',
+  path: '/how-we-work',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -57,8 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/fba-process': typeof FbaProcessRoute
-  '/fbm': typeof FbmRoute
+  '/how-we-work': typeof HowWeWorkRoute
   '/services': typeof ServicesRoute
   '/storage-calculator': typeof StorageCalculatorRoute
 }
@@ -66,8 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/fba-process': typeof FbaProcessRoute
-  '/fbm': typeof FbmRoute
+  '/how-we-work': typeof HowWeWorkRoute
   '/services': typeof ServicesRoute
   '/storage-calculator': typeof StorageCalculatorRoute
 }
@@ -76,8 +68,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
-  '/fba-process': typeof FbaProcessRoute
-  '/fbm': typeof FbmRoute
+  '/how-we-work': typeof HowWeWorkRoute
   '/services': typeof ServicesRoute
   '/storage-calculator': typeof StorageCalculatorRoute
 }
@@ -87,8 +78,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/faq'
-    | '/fba-process'
-    | '/fbm'
+    | '/how-we-work'
     | '/services'
     | '/storage-calculator'
   fileRoutesByTo: FileRoutesByTo
@@ -96,8 +86,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/faq'
-    | '/fba-process'
-    | '/fbm'
+    | '/how-we-work'
     | '/services'
     | '/storage-calculator'
   id:
@@ -105,8 +94,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/faq'
-    | '/fba-process'
-    | '/fbm'
+    | '/how-we-work'
     | '/services'
     | '/storage-calculator'
   fileRoutesById: FileRoutesById
@@ -115,8 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
-  FbaProcessRoute: typeof FbaProcessRoute
-  FbmRoute: typeof FbmRoute
+  HowWeWorkRoute: typeof HowWeWorkRoute
   ServicesRoute: typeof ServicesRoute
   StorageCalculatorRoute: typeof StorageCalculatorRoute
 }
@@ -137,18 +124,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/fbm': {
-      id: '/fbm'
-      path: '/fbm'
-      fullPath: '/fbm'
-      preLoaderRoute: typeof FbmRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fba-process': {
-      id: '/fba-process'
-      path: '/fba-process'
-      fullPath: '/fba-process'
-      preLoaderRoute: typeof FbaProcessRouteImport
+    '/how-we-work': {
+      id: '/how-we-work'
+      path: '/how-we-work'
+      fullPath: '/how-we-work'
+      preLoaderRoute: typeof HowWeWorkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -179,8 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
-  FbaProcessRoute: FbaProcessRoute,
-  FbmRoute: FbmRoute,
+  HowWeWorkRoute: HowWeWorkRoute,
   ServicesRoute: ServicesRoute,
   StorageCalculatorRoute: StorageCalculatorRoute,
 }
