@@ -21,6 +21,10 @@ import {
   Mail,
   Phone,
   CalendarDays,
+  CheckCircle2,
+  DollarSign,
+  Lock,
+  Calculator as CalculatorIcon,
 } from "lucide-react";
 import heroImage from "@/assets/warehouse-hero.jpg";
 import aboutImage from "@/assets/warehouse-about.jpg";
@@ -28,16 +32,16 @@ import aboutImage from "@/assets/warehouse-about.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PrimePrep3PL — Reliable Amazon FBA Prep & 3PL Fulfillment" },
+      { title: "PrepPrime — Reliable Amazon FBA Prep & 3PL Fulfillment" },
       {
         name: "description",
         content:
-          "Houston-based 3PL warehouse with 24–48 hour Amazon FBA prep, FBM fulfillment, FNSKU labeling, and transparent pricing.",
+          "PrepPrime is a 22,000 sq ft 3PL warehouse in Stafford, TX with an EU hub in Hamburg. Amazon FBA prep, FBM fulfillment, cross-docking, and reverse logistics with 24–48 hour turnaround.",
       },
-      { property: "og:title", content: "PrimePrep3PL — Amazon FBA Prep & 3PL Fulfillment" },
+      { property: "og:title", content: "PrepPrime — Amazon FBA Prep & 3PL Fulfillment" },
       {
         property: "og:description",
-        content: "Fast turnaround. Transparent pricing. Scalable fulfillment from Houston, TX.",
+        content: "Fast turnaround. Transparent pricing. Fulfillment on two continents.",
       },
     ],
   }),
@@ -48,10 +52,12 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <Stats />
       <About />
       <Locations />
       <HowToStart />
       <WhyChooseUs />
+      <Pillars />
       <Turnaround />
       <Reviews />
       <ContactSection />
@@ -65,7 +71,7 @@ function Hero() {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <img
         src={heroImage}
-        alt="PrimePrep3PL warehouse with stacked pallets, forklifts, and Amazon FBA shipments"
+        alt="PrepPrime warehouse with stacked pallets, forklifts, and Amazon FBA shipments"
         width={1920}
         height={1080}
         className="absolute inset-0 h-full w-full object-cover scale-105"
@@ -82,7 +88,7 @@ function Hero() {
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center pt-24 pb-16 animate-fade-in-up">
         <span className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary border border-primary/40 rounded-full bg-primary/10 backdrop-blur">
           <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
-          Houston, Texas · CST
+          Stafford, TX · Hamburg, DE
         </span>
         <h1 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-foreground">
           Reliable <span className="text-gradient-primary">3PL & Amazon Prep</span>
@@ -90,7 +96,7 @@ function Hero() {
           Services
         </h1>
         <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-          Fast Turnaround. Transparent Pricing. Scalable Fulfillment.
+          Fast Turnaround. Transparent Pricing. Fulfillment on two continents.
         </p>
         <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
           <Link
@@ -109,10 +115,10 @@ function Hero() {
 
         <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto">
           {[
-            { v: "24-48h", l: "Turnaround" },
-            { v: "30+", l: "Min Units / SKU" },
-            { v: "5pm", l: "Daily UPS Pickup" },
-            { v: "100%", l: "Transparent" },
+            { v: "24-48h", l: "FBA Turnaround" },
+            { v: "Same Day", l: "FBM (1pm cutoff)" },
+            { v: "22,000", l: "sq ft warehouse" },
+            { v: "$0", l: "Onboarding fees" },
           ].map((s) => (
             <div key={s.l} className="border border-border/60 rounded-lg p-4 bg-card/40 backdrop-blur">
               <div className="text-2xl sm:text-3xl font-bold text-gradient-primary">{s.v}</div>
@@ -125,6 +131,28 @@ function Hero() {
   );
 }
 
+/* ---------- STATS ---------- */
+function Stats() {
+  const stats = [
+    { v: "2020", l: "Founding Year" },
+    { v: "2,000+", l: "Happy Customers" },
+    { v: "45+", l: "Companies Work With Us" },
+    { v: "3,546+", l: "Orders Completed" },
+  ];
+  return (
+    <section className="border-t border-border bg-card/30">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+        {stats.map((s) => (
+          <div key={s.l} className="text-center">
+            <div className="text-3xl lg:text-4xl font-bold text-gradient-primary">{s.v}</div>
+            <div className="mt-2 text-xs uppercase tracking-wider text-muted-foreground">{s.l}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ---------- ABOUT ---------- */
 function About() {
   return (
@@ -132,22 +160,22 @@ function About() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="animate-fade-in-up">
-            <span className="text-xs font-semibold uppercase tracking-wider text-primary">About Us</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-primary">About PrepPrime</span>
             <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-              A warehouse built for <span className="text-gradient-primary">e-commerce sellers</span>
+              You can entrust your <span className="text-gradient-primary">logistics</span> to us
             </h2>
             <p className="mt-5 text-muted-foreground leading-relaxed">
-              From single-SKU Amazon FBA sellers to multi-channel wholesale operations, our
-              Houston warehouse handles the full prep lifecycle — receiving, FNSKU labeling,
-              polybagging, bundling, palletizing, and same-day shipping.
+              Our vision is to enhance the productivity of our clients and create a positive
+              impact on their eCommerce sales. Through experience and client satisfaction
+              PrepPrime has made the entire process super fast and easy.
             </p>
 
             <ul className="mt-7 space-y-3">
               {[
                 "Amazon FBA prep & shipment plans",
-                "FBM order fulfillment with carrier integration",
-                "Wholesale & eCommerce 3PL storage",
-                "LTL pallet building & SPD shipping",
+                "FBM order fulfillment — same-day shipping (1pm CST cutoff)",
+                "Cross-docking, reverse logistics, and private labeling",
+                "2-step dropshipping and TikTok Shop fulfillment",
               ].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-sm">
                   <PackageCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -158,9 +186,9 @@ function About() {
 
             <div className="mt-8 grid grid-cols-3 gap-4">
               {[
-                { v: "50k+", l: "sq ft capacity" },
-                { v: "5+", l: "years experience" },
-                { v: "1k+", l: "happy clients" },
+                { v: "22k", l: "sq ft warehouse" },
+                { v: "2020", l: "founded" },
+                { v: "2", l: "continents served" },
               ].map((s) => (
                 <div key={s.l} className="border border-border rounded-lg p-4">
                   <div className="text-2xl font-bold text-foreground">{s.v}</div>
@@ -190,22 +218,47 @@ function About() {
 /* ---------- LOCATIONS ---------- */
 function Locations() {
   const locations = [
-    { city: "Houston, TX", size: "50,000 sq ft", hours: "Mon–Fri · 9am–5pm CST", primary: true },
-    { city: "Dallas, TX", size: "Coming soon", hours: "Expansion 2025" },
-    { city: "Atlanta, GA", size: "Coming soon", hours: "Expansion 2025" },
+    {
+      flag: "🇺🇸",
+      city: "Houston, TX",
+      country: "United States",
+      tag: "Active",
+      desc: "Amazon FBA prep · FBM fulfillment · Long-term storage",
+      cta: "Visit Prep Prime US",
+      primary: true,
+    },
+    {
+      flag: "🇩🇪",
+      city: "Hamburg",
+      country: "Germany · EU",
+      tag: "New",
+      desc: "EU Amazon FBA prep · Cross-border shipping · VAT-compliant storage",
+      cta: "Visit Prep Prime Germany",
+      newBadge: true,
+    },
+    {
+      flag: "🇺🇸",
+      city: "Ohio",
+      country: "United States",
+      tag: "Coming Soon",
+      desc: "Expanding our US footprint to serve the Midwest and East Coast",
+      cta: "Stay tuned",
+      soon: true,
+    },
   ];
   return (
     <section className="py-24 lg:py-32 border-t border-border bg-card/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-            Locations
+            Our Locations
           </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
-            Strategically located warehouses
+          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+            Fulfillment on <span className="text-gradient-primary">two continents</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Receive, prep, and ship from our central US hub with direct UPS pickup.
+            Prep, store, and ship from the US or Europe — we've got you covered. One partner.
+            Every market.
           </p>
         </div>
 
@@ -213,26 +266,39 @@ function Locations() {
           {locations.map((l) => (
             <div
               key={l.city}
-              className={`relative rounded-xl border p-6 hover-lift bg-card ${
-                l.primary ? "border-primary/40 shadow-glow" : "border-border"
+              className={`relative rounded-xl border p-6 hover-lift bg-card flex flex-col ${
+                l.primary
+                  ? "border-primary/40 shadow-glow"
+                  : l.soon
+                    ? "border-border opacity-90"
+                    : "border-border"
               }`}
             >
-              {l.primary && (
-                <span className="absolute top-4 right-4 text-[10px] font-semibold uppercase tracking-wider text-primary bg-primary/10 border border-primary/30 rounded-full px-2 py-0.5">
-                  HQ
+              <div className="flex items-center justify-between">
+                <div className="text-4xl">{l.flag}</div>
+                <span
+                  className={`text-[10px] font-semibold uppercase tracking-wider rounded-full px-2 py-0.5 border ${
+                    l.newBadge
+                      ? "text-primary bg-primary/10 border-primary/30"
+                      : l.soon
+                        ? "text-muted-foreground bg-muted border-border"
+                        : "text-primary bg-primary/10 border-primary/30"
+                  }`}
+                >
+                  {l.tag}
                 </span>
-              )}
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-gradient-primary">
-                <MapPin className="h-5 w-5 text-primary-foreground" />
               </div>
-              <h3 className="mt-4 text-xl font-semibold">{l.city}</h3>
-              <div className="mt-4 space-y-2 text-sm text-muted-foreground">
-                <div className="flex items-center gap-2">
-                  <Warehouse className="h-4 w-4 text-primary" /> {l.size}
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-primary" /> {l.hours}
-                </div>
+              <h3 className="mt-5 text-xl font-semibold">{l.city}</h3>
+              <div className="text-sm text-muted-foreground">{l.country}</div>
+              <p className="mt-4 text-sm text-foreground/80 leading-relaxed flex-1">{l.desc}</p>
+              <div className="mt-5 pt-4 border-t border-border">
+                <span
+                  className={`inline-flex items-center gap-1 text-sm font-semibold ${
+                    l.soon ? "text-muted-foreground" : "text-primary"
+                  }`}
+                >
+                  {l.cta} {!l.soon && <ArrowRight className="h-4 w-4" />}
+                </span>
               </div>
             </div>
           ))}
@@ -245,11 +311,11 @@ function Locations() {
 /* ---------- HOW TO START ---------- */
 function HowToStart() {
   const steps = [
-    { i: UserPlus, t: "Create Account", d: "Send us your LLC name, phone, and email to get set up." },
-    { i: Send, t: "Send Inventory", d: "Ship to our Houston warehouse with your LLC name on the label." },
-    { i: ClipboardList, t: "Provide Prep Instructions", d: "Send FNSKU labels (30-up format) and prep notes." },
-    { i: PackagePlus, t: "We Prep & Ship", d: "Prep done in 24–48 hours, then we generate box info." },
-    { i: LineChart, t: "Track Orders", d: "Provide shipping labels — UPS picks up daily at 5pm CST." },
+    { i: UserPlus, t: "Connect with us", d: "Reach out for a quote and we'll explain all service details." },
+    { i: ClipboardList, t: "Easy Account Setup", d: "Quick registration — send your LLC name, phone, and email." },
+    { i: PackagePlus, t: "Order Supplies", d: "We provide structural delivery format and transit details." },
+    { i: Send, t: "Send Inventory", d: "Ship to our warehouse — we sort and update you per delivery." },
+    { i: LineChart, t: "Prep & Track", d: "We prep, send box info, and ship with daily carrier pickup." },
   ];
 
   return (
@@ -262,6 +328,10 @@ function HowToStart() {
           <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
             Onboard in 5 simple steps
           </h2>
+          <p className="mt-4 text-muted-foreground">
+            PrepPrime, through experience and client satisfaction, has made the process super
+            fast and easy.
+          </p>
         </div>
 
         <div className="mt-16 relative">
@@ -289,12 +359,20 @@ function HowToStart() {
 /* ---------- WHY CHOOSE US ---------- */
 function WhyChooseUs() {
   const benefits = [
-    { i: Clock, t: "24–48 Hour Turnaround", d: "Most prep jobs ship within 1–2 business days." },
-    { i: ShieldCheck, t: "Transparent Pricing", d: "No hidden fees. Every rate is published upfront." },
-    { i: HeadphonesIcon, t: "Dedicated Support", d: "Direct contact with our team during business hours." },
-    { i: Forklift, t: "Experienced Prep Team", d: "Trained on Amazon FBA spec and bundling standards." },
-    { i: RefreshCcw, t: "Real-Time Updates", d: "Status notifications from receiving to ship-out." },
-    { i: TrendingUp, t: "Scalable Storage", d: "From a single pallet to enterprise-volume operations." },
+    { i: Lock, t: "Secure & Reliable", d: "We're committed to securing the privacy of our clients and their products." },
+    {
+      i: Clock,
+      t: "Quick Turnaround",
+      d: "Prep & FBA in 24–36 business hours. Same-day FBM (1pm CST cutoff).",
+    },
+    {
+      i: DollarSign,
+      t: "Simple Pricing",
+      d: "Zero onboarding fees. Free portal access. Zero container unloading. Free SPD shipment.",
+    },
+    { i: TrendingUp, t: "Company Vision", d: "Better customer service and affordable prices to grow your eCommerce sales." },
+    { i: RefreshCcw, t: "Return Management", d: "Full reverse logistics — restock or dispose customer returns efficiently." },
+    { i: CalculatorIcon, t: "Easy Cost Calculator", d: "Transparent storage pricing — calculate your monthly cost in seconds." },
   ];
 
   return (
@@ -328,29 +406,85 @@ function WhyChooseUs() {
   );
 }
 
-/* ---------- TURNAROUND ---------- */
-function Turnaround() {
+/* ---------- PILLARS ---------- */
+function Pillars() {
   const items = [
-    { i: Clock, k: "24–48 Hours", v: "Standard Prep Time" },
-    { i: Box, k: "Same Day", v: "Shipping Available" },
-    { i: Truck, k: "5:00 PM CST", v: "Daily Carrier Pickup" },
+    "Easy Pricing",
+    "No Hidden Cost",
+    "Easy Cost Calculator Available",
+    "Reliable & Affordable",
+    "Quick Turnaround Times",
+    "Offering Return Management",
+    "Fast Turnaround",
   ];
   return (
     <section className="py-20 border-t border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-primary/30 bg-gradient-to-br from-card to-background p-10 lg:p-14 shadow-elegant">
-          <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-10 items-start">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+              Why Us?
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
+              Three pillars: <br />
+              <span className="text-gradient-primary">Strategy · Quality · Support</span>
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              Business strategy, finest quality service, and dedicated support — the foundation
+              of every PrepPrime partnership.
+            </p>
+          </div>
+          <div className="lg:col-span-2 grid sm:grid-cols-2 gap-3">
             {items.map((it) => (
-              <div key={it.k} className="flex items-start gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-primary shadow-glow shrink-0">
-                  <it.i className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-foreground">{it.k}</div>
-                  <div className="mt-1 text-sm text-muted-foreground">{it.v}</div>
-                </div>
+              <div
+                key={it}
+                className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 hover-lift"
+              >
+                <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
+                <span className="text-sm font-medium">{it}</span>
               </div>
             ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- TURNAROUND ---------- */
+function Turnaround() {
+  return (
+    <section className="py-20 border-t border-border bg-card/30">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+            Turnaround Times
+          </span>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
+            Focus on your business — not logistics
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            PrepPrime's main focus is to provide value, so you can focus on your business and
+            not worry about logistics.
+          </p>
+        </div>
+
+        <div className="mt-12 grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 to-card p-8 shadow-elegant">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-primary shadow-glow">
+              <Clock className="h-6 w-6 text-primary-foreground" />
+            </div>
+            <div className="mt-5 text-5xl font-bold text-gradient-primary">24 – 48</div>
+            <div className="mt-1 text-lg text-foreground">Hours</div>
+            <div className="mt-2 text-sm text-muted-foreground">Prep & FBA</div>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-8 hover-lift">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-primary shadow-glow">
+              <Truck className="h-6 w-6 text-primary-foreground" />
+            </div>
+            <div className="mt-5 text-5xl font-bold text-gradient-primary">Same Day</div>
+            <div className="mt-1 text-lg text-foreground">Cutoff time 1pm CST</div>
+            <div className="mt-2 text-sm text-muted-foreground">Prep & FBM</div>
           </div>
         </div>
       </div>
@@ -364,30 +498,30 @@ function Reviews() {
     {
       n: "Marcus L.",
       r: 5,
-      t: "Switched from another 3PL and have never looked back. Prep is consistently done in under 48h and pricing is exactly what's published.",
+      t: "Switched from another 3PL and never looked back. FBA prep is consistently done in under 36 hours and pricing is exactly what's published.",
     },
     {
       n: "Sarah K.",
       r: 5,
-      t: "Communication is on point. Box info comes the moment my prep is done so I can generate labels right away.",
+      t: "Same-day FBM shipping is a game changer. Our customer satisfaction scores went up the same month we onboarded.",
     },
     {
       n: "Daniyal R.",
       r: 5,
-      t: "Zeeshan and the team handle our wholesale loads — palletized correctly every time. Highly recommend.",
+      t: "Zeeshan and the team handle our wholesale loads — palletized correctly every time. Free SPD shipment is a huge win.",
     },
     {
       n: "Emily T.",
       r: 5,
-      t: "Transparent pricing, fast turnaround, and great communication. Best 3PL we've used so far.",
+      t: "Zero onboarding fees, free portal access, no hidden costs. Best 3PL we've used so far.",
     },
   ];
   return (
-    <section className="py-24 lg:py-32 border-t border-border bg-card/30">
+    <section className="py-24 lg:py-32 border-t border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-            Google Reviews
+            Reviews
           </span>
           <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
             Trusted by Amazon sellers
@@ -398,7 +532,7 @@ function Reviews() {
                 <Star key={i} className="h-5 w-5 fill-primary text-primary" />
               ))}
             </div>
-            <span className="text-sm text-muted-foreground">4.9 / 5 · Based on Google reviews</span>
+            <span className="text-sm text-muted-foreground">4.9 / 5 · Based on client reviews</span>
           </div>
         </div>
 
@@ -421,7 +555,7 @@ function Reviews() {
                   </div>
                   <div>
                     <div className="text-sm font-semibold">{r.n}</div>
-                    <div className="text-xs text-muted-foreground">Verified Google Review</div>
+                    <div className="text-xs text-muted-foreground">Verified Client</div>
                   </div>
                 </div>
               </div>
@@ -447,37 +581,22 @@ function ContactSection() {
               Request your quote
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Tell us about your products and volume. We'll get back to you within one business day.
+              Tell us about your products and volume. We'll respond within one business day.
             </p>
 
             <div className="mt-8 space-y-5">
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-                  <Phone className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">Phone</div>
-                  <div className="text-base font-semibold">+1 (832) 335-9742</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-                  <Mail className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">Email</div>
-                  <div className="text-base font-semibold">info@primeprep3pl.com</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-                  <CalendarDays className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">Business Hours</div>
-                  <div className="text-base font-semibold">Mon–Fri · 9:00 AM – 5:00 PM CST</div>
-                </div>
-              </div>
+              <InfoRow icon={Phone} label="Phone" value="+1 346-988-1300" />
+              <InfoRow icon={Mail} label="Email" value="info@prepprime.com" />
+              <InfoRow
+                icon={MapPin}
+                label="Address"
+                value="806 Summer Park Dr, Suite 250, Stafford, TX 77477"
+              />
+              <InfoRow
+                icon={CalendarDays}
+                label="Business Hours"
+                value="Mon–Fri · 9:00 AM – 5:00 PM CST"
+              />
             </div>
           </div>
 
@@ -485,6 +604,28 @@ function ContactSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+function InfoRow({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="flex items-start gap-4">
+      <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
+        <Icon className="h-5 w-5 text-primary" />
+      </div>
+      <div>
+        <div className="text-sm text-muted-foreground">{label}</div>
+        <div className="text-base font-semibold">{value}</div>
+      </div>
+    </div>
   );
 }
 

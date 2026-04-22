@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Warehouse } from "lucide-react";
+import { Menu, X, Warehouse, LogIn } from "lucide-react";
 
 const navItems = [
   { to: "/", label: "Home" },
   { to: "/storage-calculator", label: "Storage Calculator" },
-  { to: "/fba-process", label: "FBA Process" },
-  { to: "/fbm", label: "FBM" },
   { to: "/services", label: "Services & Pricing" },
+  { to: "/how-we-work", label: "How We Work" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -38,7 +37,7 @@ export function Header() {
               <Warehouse className="h-5 w-5 text-primary-foreground" />
             </div>
             <span className="text-lg font-bold tracking-tight text-foreground">
-              PrimePrep<span className="text-primary">3PL</span>
+              Prep<span className="text-primary">Prime</span>
             </span>
           </Link>
 
@@ -56,12 +55,14 @@ export function Header() {
             ))}
           </nav>
 
-          <Link
-            to="/contact"
-            className="hidden lg:inline-flex items-center justify-center rounded-md bg-gradient-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-glow hover:opacity-90 transition-opacity"
+          <a
+            href="https://app.prepprime.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden lg:inline-flex items-center justify-center gap-2 rounded-md bg-gradient-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-glow hover:opacity-90 transition-opacity"
           >
-            Get a Quote
-          </Link>
+            <LogIn className="h-4 w-4" /> Client Portal
+          </a>
 
           <button
             type="button"
@@ -88,13 +89,14 @@ export function Header() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                to="/contact"
-                onClick={() => setOpen(false)}
-                className="mt-2 inline-flex items-center justify-center rounded-md bg-gradient-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
+              <a
+                href="https://app.prepprime.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-gradient-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
               >
-                Get a Quote
-              </Link>
+                <LogIn className="h-4 w-4" /> Client Portal
+              </a>
             </nav>
           </div>
         )}

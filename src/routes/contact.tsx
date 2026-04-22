@@ -6,16 +6,16 @@ import { ContactForm } from "./index";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — PrimePrep3PL" },
+      { title: "Contact — PrepPrime" },
       {
         name: "description",
         content:
-          "Contact PrimePrep3PL — Houston 3PL warehouse for Amazon FBA prep, FBM, and wholesale fulfillment. Call +1 (832) 335-9742.",
+          "Contact PrepPrime — Stafford, TX 3PL warehouse for Amazon FBA, FBM, cross-docking, and reverse logistics. Call +1 346-988-1300.",
       },
-      { property: "og:title", content: "Contact PrimePrep3PL" },
+      { property: "og:title", content: "Contact PrepPrime" },
       {
         property: "og:description",
-        content: "Get in touch — Houston 3PL warehouse. Mon–Fri 9am–5pm CST.",
+        content: "Get in touch — Stafford, TX warehouse. Mon–Fri 9am–5pm CST.",
       },
     ],
   }),
@@ -35,16 +35,16 @@ function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-5 gap-10">
             <div className="lg:col-span-2 space-y-5">
-              <ContactCard
-                icon={Phone}
-                label="Phone"
-                lines={["+1 (832) 335-9742", "Owner Zeeshan: +1 (346) 988-1300"]}
-              />
-              <ContactCard icon={Mail} label="Email" lines={["info@primeprep3pl.com"]} />
+              <ContactCard icon={Phone} label="Phone" lines={["+1 346-988-1300"]} />
+              <ContactCard icon={Mail} label="Email" lines={["info@prepprime.com"]} />
               <ContactCard
                 icon={MapPin}
                 label="Warehouse"
-                lines={["Houston, TX", "United States"]}
+                lines={[
+                  "806 Summer Park Dr, Suite 250",
+                  "Stafford, TX 77477",
+                  "United States",
+                ]}
               />
               <ContactCard
                 icon={Clock}
@@ -54,8 +54,8 @@ function ContactPage() {
 
               <div className="rounded-2xl overflow-hidden border border-border h-64">
                 <iframe
-                  title="Houston, TX warehouse map"
-                  src="https://www.google.com/maps?q=Houston,TX&output=embed"
+                  title="PrepPrime warehouse — 806 Summer Park Dr, Stafford, TX"
+                  src="https://www.google.com/maps?q=806+Summer+Park+Dr+Suite+250,Stafford,TX+77477&output=embed"
                   className="w-full h-full"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -90,7 +90,10 @@ function ContactCard({
       <div>
         <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
         {lines.map((l, i) => (
-          <div key={i} className={i === 0 ? "mt-1 font-semibold text-foreground" : "text-sm text-muted-foreground"}>
+          <div
+            key={i}
+            className={i === 0 ? "mt-1 font-semibold text-foreground" : "text-sm text-muted-foreground"}
+          >
             {l}
           </div>
         ))}
