@@ -12,12 +12,12 @@ export function Footer() {
                 <Warehouse className="h-5 w-5 text-primary-foreground" />
               </div>
               <span className="text-lg font-bold tracking-tight text-foreground">
-                PrimePrep<span className="text-primary">3PL</span>
+                Prep<span className="text-primary">Prime</span>
               </span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Reliable Amazon FBA prep, FBM fulfillment, and wholesale logistics from
-              our Houston warehouse. Fast turnaround. Transparent pricing.
+              Amazon FBA prep, FBM fulfillment, cross-docking, and reverse logistics from our
+              22,000 sq ft warehouse in Stafford, TX — and our new EU hub in Hamburg, Germany.
             </p>
             <div className="mt-5 flex gap-3">
               {[Facebook, Instagram, Linkedin, Twitter].map((Icon, i) => (
@@ -39,6 +39,7 @@ export function Footer() {
               {[
                 { to: "/", label: "Home" },
                 { to: "/storage-calculator", label: "Storage Calculator" },
+                { to: "/how-we-work", label: "How We Work" },
                 { to: "/faq", label: "FAQ" },
                 { to: "/contact", label: "Contact" },
               ].map((l) => (
@@ -55,14 +56,18 @@ export function Footer() {
             <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider">Services</h4>
             <ul className="mt-4 space-y-2 text-sm">
               {[
-                { to: "/fba-process", label: "Amazon FBA Prep" },
-                { to: "/fbm", label: "FBM Fulfillment" },
-                { to: "/services", label: "Services & Pricing" },
-                { to: "/services", label: "LTL Pallet Making" },
-              ].map((l, i) => (
-                <li key={i}>
-                  <Link to={l.to} className="text-muted-foreground hover:text-primary transition-colors">
-                    {l.label}
+                "Amazon FBA Prep",
+                "FBM Fulfillment",
+                "Cross Docking",
+                "Reverse Logistics",
+                "Private Labeling",
+                "FNSKU Labeling",
+                "2-Step Dropshipping",
+                "TikTok Shop Fulfillment",
+              ].map((label) => (
+                <li key={label}>
+                  <Link to="/services" className="text-muted-foreground hover:text-primary transition-colors">
+                    {label}
                   </Link>
                 </li>
               ))}
@@ -74,23 +79,23 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <Phone className="h-4 w-4 mt-0.5 text-primary shrink-0" />
-                <span>+1 (832) 335-9742</span>
+                <span>+1 346-988-1300</span>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="h-4 w-4 mt-0.5 text-primary shrink-0" />
-                <span>info@primeprep3pl.com</span>
+                <span>info@prepprime.com</span>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 text-primary shrink-0" />
-                <span>Houston, TX — CST</span>
+                <span>806 Summer Park Dr, Suite 250, Stafford, TX 77477</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} PrimePrep3PL. All rights reserved.</p>
-          <p>Owner: Zeeshan · +1 (346) 988-1300</p>
+          <p>© {new Date().getFullYear()} PrepPrime. All rights reserved.</p>
+          <p>22,000 sq ft warehouse · Stafford, TX · Hamburg, DE</p>
         </div>
       </div>
     </footer>
