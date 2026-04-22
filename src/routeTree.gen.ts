@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as StorageCalculatorRouteImport } from './routes/storage-calculator'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as HowWeWorkRouteImport } from './routes/how-we-work'
+import { Route as FbaFbmRouteImport } from './routes/fba-fbm'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexRouteImport } from './routes/index'
@@ -29,6 +30,11 @@ const ServicesRoute = ServicesRouteImport.update({
 const HowWeWorkRoute = HowWeWorkRouteImport.update({
   id: '/how-we-work',
   path: '/how-we-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FbaFbmRoute = FbaFbmRouteImport.update({
+  id: '/fba-fbm',
+  path: '/fba-fbm',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/fba-fbm': typeof FbaFbmRoute
   '/how-we-work': typeof HowWeWorkRoute
   '/services': typeof ServicesRoute
   '/storage-calculator': typeof StorageCalculatorRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/fba-fbm': typeof FbaFbmRoute
   '/how-we-work': typeof HowWeWorkRoute
   '/services': typeof ServicesRoute
   '/storage-calculator': typeof StorageCalculatorRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/fba-fbm': typeof FbaFbmRoute
   '/how-we-work': typeof HowWeWorkRoute
   '/services': typeof ServicesRoute
   '/storage-calculator': typeof StorageCalculatorRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/faq'
+    | '/fba-fbm'
     | '/how-we-work'
     | '/services'
     | '/storage-calculator'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/faq'
+    | '/fba-fbm'
     | '/how-we-work'
     | '/services'
     | '/storage-calculator'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contact'
     | '/faq'
+    | '/fba-fbm'
     | '/how-we-work'
     | '/services'
     | '/storage-calculator'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  FbaFbmRoute: typeof FbaFbmRoute
   HowWeWorkRoute: typeof HowWeWorkRoute
   ServicesRoute: typeof ServicesRoute
   StorageCalculatorRoute: typeof StorageCalculatorRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/how-we-work'
       fullPath: '/how-we-work'
       preLoaderRoute: typeof HowWeWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fba-fbm': {
+      id: '/fba-fbm'
+      path: '/fba-fbm'
+      fullPath: '/fba-fbm'
+      preLoaderRoute: typeof FbaFbmRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  FbaFbmRoute: FbaFbmRoute,
   HowWeWorkRoute: HowWeWorkRoute,
   ServicesRoute: ServicesRoute,
   StorageCalculatorRoute: StorageCalculatorRoute,

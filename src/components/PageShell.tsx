@@ -1,7 +1,13 @@
 import type { ReactNode } from "react";
+import Chatbot from "@/components/ui/chatbot";
 
 export function PageShell({ children }: { children: ReactNode }) {
-  return <div className="pt-16">{children}</div>;
+  return (
+    <div className="pt-16">
+      {children}
+      <Chatbot />
+    </div>
+  );
 }
 
 export function PageHeader({

@@ -60,6 +60,78 @@ const faqs = [
     q: "When are invoices sent?",
     a: "Invoices are generated once per month, in the first week of the following month. No surprise mid-cycle charges.",
   },
+  {
+    q: "What is SPD vs LTL?",
+    a: "SPD (Small Parcel Delivery) = shipments sent to Amazon using UPS parcels. LTL (Less Than Truckload) = pallet shipments delivered to Amazon via carrier pallet pickup.",
+  },
+  {
+    q: "Pallet outgoing rules",
+    a: "Rule of thumb: if inventory is received on a pallet, we typically ship it out on a pallet unless instructed otherwise.",
+  },
+  {
+    q: "Do you reuse boxes?",
+    a: "Our protocol is to minimize new boxes and reuse existing boxes when safe and appropriate to reduce shipping costs for all clients.",
+  },
+  {
+    q: "Can you remove previous labels?",
+    a: "We do not remove previous labels. We always apply new labels on top of existing ones to preserve chain-of-custody and reduce handling time.",
+  },
+  {
+    q: "Are box dimensions required for FNSKU generation?",
+    a: "No — box dimensions are not required to generate FNSKU labels.",
+  },
+  {
+    q: "Do you offer discounts?",
+    a: "We maintain standard rates for all clients and do not offer discounts — this keeps pricing fair and predictable.",
+  },
+  {
+    q: "How should I tag the team for communications?",
+    a: "For emergencies tag @Zee Prep Prime. For general queries or orders tag @Prep Prime and @Prep Prime 5 so the right team members are notified.",
+  },
+  {
+    q: "Do you have AC or cold storage?",
+    a: "We do not offer refrigerated or temperature-controlled storage. We cannot accept perishable items that require AC or refrigeration.",
+  },
+  {
+    q: "What box sizes and costs do you use?",
+    a: "We commonly use Kraft shipping boxes (not paper) in sizes from 6x4x4 up to 12x9x4. Pricing examples: see box cost estimate.",
+  },
+  {
+    q: "Box cost estimate",
+    a: "Box pricing guideline: any side < 10 inches = $1; 10–20 inches = $2; 20–25 inches = $3. (Used as a cost estimate for certain services.)",
+  },
+  {
+    q: "Weekend receiving policy",
+    a: "We are closed on weekends. Shipments delivered over the weekend are processed on Monday. We can't assume responsibility for items delivered and stolen over the weekend.",
+  },
+  {
+    q: "Packing multiple different SKUs into a pack (e.g., pack of 6)",
+    a: "We charge per extra SKU starting at the 4th SKU: $0.10/SKU. Example: making a pack of 4 with different SKUs charges $0.10/unit for the 4th SKU. Pack of 6 (different SKUs) will incur additional per-SKU charges. Packs of 3 (all different SKUs) are not charged extra.",
+  },
+  {
+    q: "Do you include packing slips?",
+    a: "Our team typically includes a paper packing slip or invoice when one is present in the shipment. If you require special packing slip handling, tell us during prep instructions.",
+  },
+  {
+    q: "What are white label and FNSKU charges?",
+    a: "White label application: $0.30/unit. FNSKU labeling: $0.10/unit. White label covers and UPC masking cost $0.10/unit when applied.",
+  },
+  {
+    q: "When do carriers pick up boxes?",
+    a: "FedEx daily pickup at ~10:00 AM. UPS daily pickup at ~5:00 PM CST. USPS is dropped off and may not scan daily; tracking updates can be delayed.",
+  },
+  {
+    q: "Same-SKU bundling and labeling fees",
+    a: "Same-SKU polybag bundling: $0.60 per bundle + FNSKU labeling ($0.50) when required. Applies regardless of pack size as long as the SKU is identical.",
+  },
+  {
+    q: "FBA storage free days",
+    a: "We allow 3 days free storage for FBA shipments. If FNSKU labels or instructions are not provided within that window, items may be moved into billable storage.",
+  },
+  {
+    q: "What does box handling include?",
+    a: "Box handling includes: receiving, sorting, counting each unit, general inspection, measuring box dimensions and weight, and SPD when you provide shipping labels.",
+  },
 ];
 
 function FaqPage() {

@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import heroImage from "@/assets/warehouse-hero.jpg";
 import aboutImage from "@/assets/warehouse-about.jpg";
+import Chatbot from "@/components/ui/chatbot";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -61,6 +62,7 @@ function HomePage() {
       <Turnaround />
       <Reviews />
       <ContactSection />
+      <Chatbot />
     </>
   );
 }

@@ -6,6 +6,7 @@ const navItems = [
   { to: "/", label: "Home" },
   { to: "/storage-calculator", label: "Storage Calculator" },
   { to: "/services", label: "Services & Pricing" },
+  { to: "/fba-fbm", label: "FBA / FBM" },
   { to: "/how-we-work", label: "How We Work" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
