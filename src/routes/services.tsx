@@ -5,7 +5,7 @@ import {
   Shield,
   Box,
   Truck,
-  Box,
+  Truck as TruckIcon2,
   ArrowRight,
   AlertTriangle,
   Camera,
